@@ -89,8 +89,18 @@ export default function Footer() {
     setOpenSection((prev) => (prev === section ? null : section));
   };
 
+  const brandName = (siteSettings.site_name || "Rohit Computer Institute")
+    .replace(/\s*\([^)]*\)/g, "")
+    .trim()
+    .toUpperCase();
+
   return (
-    <footer className="bg-[#07152F] text-white pt-8 sm:pt-12 md:pt-16 pb-24 sm:pb-12 border-t border-slate-800 relative overflow-hidden">
+    <footer className="bg-[#07152F] text-white pt-8 sm:pt-12 md:pt-16 pb-14 sm:pb-0 border-t border-slate-800/80 relative overflow-hidden" style={{ overflow: "hidden" }}>
+      {/* Subtle Ambient Radial Lighting for Premium Aesthetic */}
+      <div 
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(21,94,239,0.12),transparent_70%)]" 
+        aria-hidden="true" 
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-12 mb-8 md:mb-12">
           
@@ -277,9 +287,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-slate-800/80 pt-5 md:pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 text-center md:text-left">
+        <div className="border-t border-slate-800/80 pt-5 md:pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 text-center md:text-left relative z-10">
           <p className="leading-relaxed">
-            &copy; {new Date().getFullYear()} {siteSettings.site_name}. All rights reserved. Registered under MSME &amp; ISO Quality Standards.
+            &copy; {new Date().getFullYear()} {siteSettings.site_name}. All rights reserved.
           </p>
 
           <div className="flex flex-wrap justify-center items-center gap-4">
@@ -294,6 +304,28 @@ export default function Footer() {
               Terms of Service
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Premium Oversized Typography Brand Across Bottom */}
+      <div 
+        className="relative w-full overflow-hidden select-none pointer-events-none mt-2 sm:mt-3 flex justify-center items-end"
+        style={{ overflow: "hidden" }}
+        aria-hidden="true"
+      >
+        <div className="translate-y-[8%] sm:translate-y-[10%] md:translate-y-[12%] w-full flex justify-center px-2">
+          <span
+            className="font-display font-black tracking-tighter uppercase whitespace-nowrap text-center text-[clamp(2rem,7.8vw,12rem)] leading-[0.82] block select-none bg-clip-text text-transparent bg-gradient-to-b from-slate-400 via-slate-600 to-transparent"
+            style={{
+              backgroundImage: "linear-gradient(180deg, #94a3b8 0%, #64748b 30%, #334155 60%, rgba(7, 21, 47, 0) 100%)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              color: "transparent",
+            }}
+          >
+            {brandName}
+          </span>
         </div>
       </div>
     </footer>
